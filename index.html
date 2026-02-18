@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>biodata pelajar · dark mode</title>
+  <!-- font & icon - versi terbaru font awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ————————————————— base gelap soft (warna yg disukai) ————————————————— */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0d141c;  /* gelap kebiruan adem */
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 1.2rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #deeafc;
+    }
+
+    /* card utama — hangat, ga kaku */
+    .card-ngobrol {
+      max-width: 880px;
+      width: 100%;
+      background: #16212e;           /* gelap tapi hangat */
+      border-radius: 3rem 3rem 2.5rem 2.5rem;
+      box-shadow: 0 25px 45px -12px #000000cc, 0 0 0 1px #2d3f4f inset;
+      padding: 2rem 1.8rem;
+      transition: all 0.2s;
+    }
+
+    /* susunan flex column */
+    .container-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* —— bagian atas / perkenalan —— */
+    .hello-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      align-items: center;
+      background: #101b26;
+      padding: 1.5rem 1.8rem;
+      border-radius: 2.5rem;
+      border: 1px solid #2e4255;
+    }
+
+    .foto-lingkaran {
+      width: 120px;
+      height: 120px;
+      border-radius: 65% 35% 70% 30% / 45% 55% 45% 55%;   /* bentuk abstrak biar ga cv */
+      object-fit: cover;
+      background: #1d3243;
+      border: 3px solid #4c697e;
+      box-shadow: 0 12px 20px -8px black;
+      transition: 0.2s;
+      filter: brightness(1.02);
+    }
+
+    .foto-lingkaran:hover {
+      border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+      border-color: #7c9bb3;
+    }
+
+    /* nama + panggilan + sekolah */
+    .perkenalan h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-badge {
+      display: inline-block;
+      background: #1d2d3b;
+      padding: 0.3rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      border: 1px solid #3f5668;
+      color: #bdd3eb;
+      margin-top: 0.25rem;
+    }
+
+    .info-badge i {
+      margin-right: 6px;
+      color: #8aaec7;
+    }
+
+    .sekolah-badge {
+      display: inline-block;
+      background: #1a3140;
+      padding: 0.3rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #4d6f89;
+      color: #c7e0fa;
+      margin-left: 0.5rem;
+    }
+
+    /* —— grid info 2 kolom (data lengkap sesuai permintaan) —— */
+    .info-grid-dua {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 1.5rem;
+      background: #0f1a25;
+      padding: 1.5rem 1.8rem;
+      border-radius: 2rem;
+      border: 1px solid #2c4050;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1rem;
+      color: #d0e2f5;
+    }
+
+    .info-item i {
+      width: 28px;
+      color: #7399b5;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .info-item .label {
+      font-weight: 300;
+      color: #9fb6cf;
+      margin-right: 0.3rem;
+    }
+
+    .info-item .value {
+      color: #e2efff;
+      font-weight: 400;
+    }
+
+    /* —— hobi (lebih personal) —— */
+    .hobi-cerita {
+      background: #101c28;
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem;
+      border: 1px solid #2f4456;
+      box-shadow: 0 8px 0 #0a121b;
+    }
+
+    .hobi-cerita p {
+      font-size: 1.05rem;
+      color: #d6e6fa;
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .hobi-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .hobi-chip {
+      background: #1d2f3e;
+      border: 1px solid #416277;
+      padding: 0.4rem 1.3rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #c7defa;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hobi-chip i {
+      color: #87aecf;
+      font-size: 0.8rem;
+    }
+
+    /* —— link sosial / email (icon sudah dibenerin) —— */
+    .link-seru {
+      background: #101b26;
+      border-radius: 2rem;
+      padding: 1.5rem 1.5rem;
+      border: 1px solid #2d4053;
+    }
+
+    .judul-rikues {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .judul-rikues i {
+      background: #1f3545;
+      padding: 0.5rem;
+      border-radius: 60%;
+      font-size: 1rem;
+      color: #b3d6f0;
+    }
+
+    .judul-rikues span {
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #e7f0fd;
+    }
+
+    .link-row-casual {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 0.5rem;
+      border-bottom: 1px dashed #2b3f50;
+    }
+
+    .link-row-casual:last-child {
+      border-bottom: none;
+    }
+
+    .link-row-casual i {
+      width: 28px;
+      color: #7196b2;
+      font-size: 1.1rem;
+    }
+
+    .link-row-casual a {
+      text-decoration: none;
+      color: #c7defa;
+      flex: 1;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .link-row-casual a:hover {
+      color: white;
+      text-decoration: underline wavy #537a99 1px;
+      text-underline-offset: 4px;
+    }
+
+    .tag-akses {
+      font-size: 0.7rem;
+      background: #1f3b3b;
+      color: #abd8c7;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #2e605a;
+      white-space: nowrap;
+    }
+
+    /* —— footer random —— */
+    .footer-random {
+      margin-top: 0.8rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6f8ba3;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      border-top: 1px solid #233546;
+      padding-top: 1.2rem;
+    }
+
+    .footer-random span i {
+      margin: 0 3px;
+    }
+
+    /* responsif */
+    @media (max-width: 600px) {
+      .info-grid-dua {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+      .hello-zone {
+        flex-direction: column;
+        text-align: center;
+      }
+      .perkenalan h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* font */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+  </style>
+</head>
+<body>
+  <div class="card-ngobrol">
+    <div class="container-flex">
+
+      <!-- AWAL: area sapaan + foto -->
+      <div class="hello-zone">
+        <img 
+          class="foto-lingkaran" 
+          src="aza.jpeg" 
+          alt="foto Raisya"
+          onerror="this.onerror=null; this.src='https://via.placeholder.com/120x120/1d3243/deeafc?text=RN';"
+        >
+        <div class="perkenalan">
+          <h1>Priyamukti Azalia <br>Trihapsoro</h1>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.3rem;">
+            <span class="info-badge"></i> Panggilan: Azalia</span>
+            <span class="sekolah-badge"><i class="fas fa-school"></i> SMK Bakti Nusantara 666</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO GRID 2 KOLOM (data lengkap sesuai permintaan) -->
+      <div class="info-grid-dua">
+        <!-- Nama Lengkap -->
+        <div class="info-item">
+          <i class="fas fa-id-card"></i>
+          <span class="label">Nama Lengkap:</span>
+          <span class="value">Priyamukti Azalia Trrihapsoro</span>
+        </div>
+        <!-- Nama Panggilan -->
+        <div class="info-item">
+          <i class="fas fa-user"></i>
+          <span class="label">Panggilan:</span>
+          <span class="value">Mukti / Azalia</span>
+        </div>
+        <!-- Tempat, Tanggal Lahir -->
+        <div class="info-item">
+          <i class="fas fa-cake-candles"></i>
+          <span class="label">Tempat, Tgl Lahir:</span>
+          <span class="value">Bandung, 04 Agustus 2009</span>
+        </div>
+        <!-- Jenis Kelamin -->
+        <div class="info-item">
+          <i class="fas fa-venus-mars"></i>
+          <span class="label">Jenis Kelamin:</span>
+          <span class="value">Laki - Laki</span>
+        </div>
+        <!-- Agama -->
+        <div class="info-item">
+          <i class="fas fa-star-and-crescent"></i>
+          <span class="label">Agama:</span>
+          <span class="value">Islam</span>
+        </div>
+        <!-- Kewarganegaraan -->
+        <div class="info-item">
+          <i class="fas fa-flag"></i>
+          <span class="label">Kewarganegaraan:</span>
+          <span class="value">Indonesia</span>
+        </div>
+        <!-- Alamat -->
+        <div class="info-item">
+          <i class="fas fa-location-dot"></i>
+          <span class="label">Alamat:</span>
+          <span class="value">Komp Manglayang Regency. Cileunyi. Bandung</span>
+        </div>
+        <!-- Email -->
+        <div class="info-item">
+          <i class="fas fa-envelope"></i>
+          <span class="label">Email:</span>
+          <span class="value">mumukmumuk15@gmail.com</span>
+        </div>
+        <!-- Sekolah -->
+        <div class="info-item">
+          <i class="fas fa-school"></i>
+          <span class="label">Sekolah:</span>
+          <span class="value">SMK Bakti Nusantara 666</span>
+        </div>
+        <!-- Kelas (opsional) -->
+        <div class="info-item">
+          <i class="fas fa-book-open"></i>
+          <span class="label">Kelas:</span>
+          <span class="value">XI RPL 1</span>
+        </div>
+      </div>
+
+      <!-- HOBI (dipisah biar menonjol) -->
+      <div class="hobi-cerita">
+        <p>
+          <i class="fas fa-star" style="margin-right: 6px; color: #f0c45a;"></i> 
+          Rutinis yang wajib saya lakukan tiap bulan.
+        </p>
+        <div class="hobi-list">
+          <span class="hobi-chip"><i class="fas fa-paint-brush"></i> Pramuka</span>
+          <span class="hobi-chip"><i class="fas fa-headphones"></i> Musik</span>
+          <span class="hobi-chip"><i class="fas fa-book"></i> Renang</span>
+          <span class="hobi-chip"><i class="fas fa-camera"></i> Makrab</span>
+        </div>
+      </div>
+
+      <!-- LINK EMAIL & MEDIA SOSIAL (icon sudah dibenerin, pake "fas" bukan "fa-regular" untuk icon yg solid) -->
+      <div class="link-seru">
+        <div class="judul-rikues">
+          <i class="fas fa-link"></i>
+          <span> kontak & sosial</span>
+          <span style="margin-left: auto; background:#253e4b; padding:0.2rem 1rem; border-radius:40px; font-size:0.7rem;"><i class="fas fa-eye"></i> publik</span>
+        </div>
+
+        <!-- email -->
+        <div class="link-row-casual">
+          <i class="fas fa-envelope"></i>
+          <a href="#" target="_blank" id="email-link">mumukmumuk15@gmail.com</a>
+          <span class="tag-akses">Email</span>
+        </div>
+        <!-- instagram -->
+        <div class="link-row-casual">
+          <i class="fab fa-instagram"></i>
+          <a href="#" target="_blank" id="ig-link">@azalliaa.__</a>
+          <span class="tag-akses">Daily</span>
+        </div>
+        <!-- tiktok -->
+        <div class="link-row-casual">
+          <i class="fab fa-tiktok"></i>
+          <a href="#" target="_blank" id="tiktok-link">@zaacoloum</a>
+          <span class="tag-akses">Private</span>
+        </div>
+        <!-- spotify -->
+        <div class="link-row-casual">
+          <i class="fab fa-spotify"></i>
+          <a href="#" target="_blank" id="spotify-link">Spotify</a>
+          <span class="tag-akses">Daily</span>
+        </div>
+      </div>
+
+      <!-- footer random ala anak sekolah -->
+      <div class="footer-random">
+        <span></i>© azalia 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- script set link publik -->
+  <script>
+    (function() {
+      // email (mailto biar bisa diklik)
+      document.getElementById('email-link')?.setAttribute('href', 'mailto:mumukmumuk15@gmail.com');
+      // sosial media (link publik)
+      document.getElementById('ig-link')?.setAttribute('href', 'https://https://www.instagram.com/azalliaa.__');
+      document.getElementById('tiktok-link')?.setAttribute('href', 'https://www.tiktok.com/@zaacoloum');
+      document.getElementById('spotify-link')?.setAttribute('href', 'https://open.spotify.com/playlist/78Z1N37ZhdbXG8xnwhh82z?si=2602205958964c9d'); // playlist indie folk
+
+      // set target blank & rel
+      document.querySelectorAll('a[target="_blank"]').forEach(a => a.rel = 'noopener noreferrer');
+    })();
+  </script>
+</body>
+</html>
